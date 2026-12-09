@@ -138,6 +138,12 @@ class ConfigPlugin
             $settings['toolbar2'] = ' undo redo  | link anchor table charmap | image media insertdatetime'
                 . ' | widget | searchreplace visualblocks  help | hr pagebreak | emoticons';
 
+            if (strpos($editor, 'tinymceAdapter') !== false) {
+                $settings['toolbar'] = $settings['toolbar1'] . ' | ' . $settings['toolbar2'];
+                $settings['toolbar_mode'] = 'floating';
+                unset($settings['toolbar1'], $settings['toolbar2']);
+            }
+
             $settings['valid_children'] = '+body[style]';
 
             $result->setData('settings', $settings);
